@@ -20,7 +20,21 @@ function handleCellClick(event) {
 
     board[index] = currentPlayer;
     cell.textContent = currentPlayer;
-        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+           const winningPattern = checkWinner();
+    if (winningPattern) {
+        statusText.textContent = `Player ${currentPlayer} wins!`;
+        gameActive = false;
+        winningPattern.forEach(i => cells[i].classList.add('win'));
+        return;
+    }
+
+    if (!board.includes('')) {
+        statusText.textContent = "It's a draw!";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
     statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
@@ -31,6 +45,7 @@ function restartGame() {
     gameActive = true;
     statusText.textContent = "Player X's turn";
     cells.forEach(cell => cell.textContent = '');
+        cells.forEach(cell => cell.classList.remove('win'));
 }
 
 restartBtn.addEventListener('click', restartGame);

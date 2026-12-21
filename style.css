@@ -52,3 +52,6 @@ button {
         line-height: 80px;
     }
 }
+.cell.win {
+    background: #a8e6a1;
+}
