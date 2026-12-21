@@ -34,3 +34,12 @@ function restartGame() {
 }
 
 restartBtn.addEventListener('click', restartGame);
+function checkWinner() {
+    for (const pattern of winPatterns) {
+        const [a, b, c] = pattern;
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            return pattern;
+        }
+    }
+    return null;
+}
