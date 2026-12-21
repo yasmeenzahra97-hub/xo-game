@@ -55,3 +55,10 @@ button {
 .cell.win {
     background: #a8e6a1;
 }
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 10px 0;
+    font-size: 18px;
+}

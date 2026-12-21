@@ -74,3 +74,8 @@ function checkWinner() {
     }
     return null;
 }
+resetScoreBtn.addEventListener('click', () => {
+    scores = { X: 0, O: 0, draw: 0 };
+    updateScoreboard();
+    restartGame();
+});
