@@ -36,6 +36,8 @@ function handleCellClick(event) {
     if (winningPattern) {
         statusText.textContent = `Player ${currentPlayer} wins!`;
         gameActive = false;
+                scores[currentPlayer]++;
+        updateScoreboard();
         winningPattern.forEach(i => cells[i].classList.add('win'));
         return;
     }
@@ -43,6 +45,8 @@ function handleCellClick(event) {
     if (!board.includes('')) {
         statusText.textContent = "It's a draw!";
         gameActive = false;
+                scores.draw++;
+        updateScoreboard();
         return;
     }
 
