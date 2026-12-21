@@ -15,6 +15,8 @@ function handleCellClick(event) {
 
     board[index] = currentPlayer;
     cell.textContent = currentPlayer;
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+    statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
