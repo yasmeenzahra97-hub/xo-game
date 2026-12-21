@@ -5,6 +5,18 @@ const restartBtn = document.getElementById('restart');
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let gameActive = true;
+const scoreXEl = document.getElementById('score-x');
+const scoreOEl = document.getElementById('score-o');
+const scoreDrawEl = document.getElementById('score-draw');
+const resetScoreBtn = document.getElementById('reset-score');
+
+let scores = { X: 0, O: 0, draw: 0 };
+
+function updateScoreboard() {
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+    scoreDrawEl.textContent = scores.draw;
+}
 const winPatterns = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
     [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -24,6 +36,8 @@ function handleCellClick(event) {
     if (winningPattern) {
         statusText.textContent = `Player ${currentPlayer} wins!`;
         gameActive = false;
+                scores[currentPlayer]++;
+        updateScoreboard();
         winningPattern.forEach(i => cells[i].classList.add('win'));
         return;
     }
@@ -31,6 +45,8 @@ function handleCellClick(event) {
     if (!board.includes('')) {
         statusText.textContent = "It's a draw!";
         gameActive = false;
+                scores.draw++;
+        updateScoreboard();
         return;
     }
 
@@ -58,3 +74,8 @@ function checkWinner() {
     }
     return null;
 }
+resetScoreBtn.addEventListener('click', () => {
+    scores = { X: 0, O: 0, draw: 0 };
+    updateScoreboard();
+    restartGame();
+});

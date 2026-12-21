@@ -8,6 +8,11 @@
 </head>
 <body>
     <h1>XO Game</h1>
+        <div id="scoreboard">
+        <span>X: <b id="score-x">0</b></span>
+        <span>Draws: <b id="score-draw">0</b></span>
+        <span>O: <b id="score-o">0</b></span>
+    </div>
     <div id="board">
         <div class="cell" data-index="0"></div>
         <div class="cell" data-index="1"></div>
@@ -21,5 +26,6 @@
     </div>
         <p id="status">Player X's turn</p>
     <button id="restart">Restart</button>
+        <button id="reset-score">Reset Score</button>
 </body>
 </html>
